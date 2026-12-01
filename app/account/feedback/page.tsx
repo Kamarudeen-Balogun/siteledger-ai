@@ -7,6 +7,8 @@ import { currentAccount,currentSessionHash } from "@/lib/auth/session";
 import { privateProjects } from "@/lib/projects/data";
 import { feedbackData } from "@/lib/feedback/data";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 async function Content({searchParams}:{searchParams:Promise<{view?:string}>}) {
   const [account,params]=await Promise.all([currentAccount(),searchParams]);
   if(!account)redirect("/account");
