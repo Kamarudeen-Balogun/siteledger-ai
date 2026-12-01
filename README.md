@@ -267,6 +267,8 @@ Source: `app/`, `components/`, `lib/`. Schema, seed and templates: `supabase/`. 
 
 The builder completed real Kiro reviews of [task 4](.kiro/specs/siteledger/task-4-review.md), [task 5](.kiro/specs/siteledger/task-5-review.md), [task 6](.kiro/specs/siteledger/task-6-review.md), [task 7](.kiro/specs/siteledger/task-7-review.md) and [task 8](.kiro/specs/siteledger/task-8-review.md). Specs, steering, hook definitions and prepared Voice/Vision/Costing/Safety Crew roles are tracked in `.kiro/`.
 
+Kiro also reviewed metadata, link previews and crawler directives for the public pages. [Task 14 SEO and link-preview review](.kiro/specs/siteledger/task-14-review.md)
+
 [The hook investigation](docs/kiro-hook-follow-up.md) distinguishes manual commands from unobserved automatic execution. Successful hook and Crew execution are not claimed. The builder reported exhausted initial credits and a pending 4,000-credit request on 21 November. Codex work is identified separately in handoffs; the final Kiro write-up remains task 14.
 
 Submission target: **3 December 2026**. Deadline: **4 December 2026, 23:00 WAT**, as recorded in the brief.
