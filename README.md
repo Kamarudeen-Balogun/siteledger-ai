@@ -265,11 +265,30 @@ Source: `app/`, `components/`, `lib/`. Schema, seed and templates: `supabase/`. 
 
 ## Kiro evidence
 
-The builder completed real Kiro reviews of [task 4](.kiro/specs/siteledger/task-4-review.md), [task 5](.kiro/specs/siteledger/task-5-review.md), [task 6](.kiro/specs/siteledger/task-6-review.md), [task 7](.kiro/specs/siteledger/task-7-review.md) and [task 8](.kiro/specs/siteledger/task-8-review.md). Specs, steering, hook definitions and prepared Voice/Vision/Costing/Safety Crew roles are tracked in `.kiro/`.
+Kiro was used visibly through the build, and everything below is backed by a file in this repo. Nothing here is claimed from memory.
 
-Kiro also reviewed metadata, link previews and crawler directives for the public pages. [Task 14 SEO and link-preview review](.kiro/specs/siteledger/task-14-review.md)
+**Specs.** The build ran from Kiro specs in `.kiro/specs/siteledger/` — `requirements.md`, `design.md` and `tasks.md`, all sourced from `PROJECT_BRIEF.md`. Kiro reviewed the finished work task by task against the brief: [task 4](.kiro/specs/siteledger/task-4-review.md) (transcription and extraction), [task 5](.kiro/specs/siteledger/task-5-review.md) (human confirm screen), [task 6](.kiro/specs/siteledger/task-6-review.md) (costing engine), [task 7](.kiro/specs/siteledger/task-7-review.md) (daily reports and PDF), [task 8](.kiro/specs/siteledger/task-8-review.md) (approval and append-only dispute log), and [task 14](.kiro/specs/siteledger/task-14-review.md) (SEO and link previews, 1 December 2026).
 
-[The hook investigation](docs/kiro-hook-follow-up.md) distinguishes manual commands from unobserved automatic execution. Successful hook and Crew execution are not claimed. The builder reported exhausted initial credits and a pending 4,000-credit request on 21 November. Codex work is identified separately in handoffs; the final Kiro write-up remains task 14.
+**Steering.** `.kiro/steering/` holds `product.md`, `tech.md` and `costing-rules.md`. The costing rule is the one that shapes the product: the AI never sets a price — costing is deterministic from the confirmed quantities and the supplied BoQ rates.
+
+**Hooks.** Two hooks are defined in `.kiro/hooks/`: `lint-on-save.json` and `costing-test-on-save.json`. [The hook investigation](docs/kiro-hook-follow-up.md) distinguishes manual commands from unobserved automatic execution. Automatic hook execution was never observed, so it is not claimed.
+
+**Crew.** Four Crew agent roles are defined in `.kiro/agents/`, one real example each from the repo's history:
+
+- **Voice** (`voice-agent.md`) — the task 4 review checked the transcription and extraction code end to end and caught that its first draft still described the old OpenAI provider; the code had moved to a single Gemini model (`gemini-3.5-flash-lite`) and the review was re-done against the real provider.
+- **Vision** (`vision-agent.md`) — the role's output is the photo findings shown on the confirm screen for a human to accept or dismiss; the task 5 review checked that screen, including the photo display and confidence highlighting.
+- **Costing** (`costing-agent.md`) — the task 6 review checked the pure `costReport(items, priceList)` engine and its decimal helpers against the brief's price list, confirming no price is ever invented.
+- **Safety** (`safety-agent.md`) — the task 8 review checked PM approval/lock and the append-only amendment log, confirming a locked original can never be edited or deleted.
+
+Crew execution itself was not observed end to end, so it is not claimed — the roles, their specs and the reviews are what the repo shows.
+
+**MCP.** The Supabase schema, seed and intake migrations were applied through the scoped `supabase_siteledger` MCP on 18 November 2026 (recorded in the design spec). Those changes were built and checked with Codex; Kiro execution is recorded separately when it happens. The live project runs on a new Supabase account; an existing MCP account was excluded.
+
+**Credits.** The initial 50 free credits were exhausted on 21 November 2026. The 4,000-credit grant requested on 18 November never landed. The monthly 50 free credits reset on 1 December 2026 and were used for the task 14 review.
+
+**Task 14 review.** On 1 December 2026 Kiro reviewed the SEO and link-preview work at head `5ac9efb`: all eight public pages passed, with per-page titles, descriptions and URLs matching their own pages, and the demo figures recomputed from the data (₦1,495,300 on the sample report, ₦14,360,800 on the demo log). It found one issue — the account routes (`/account/confirm`, `/account/recover`, `/account/feedback`) lacked page-level `noindex` — which was fixed in `6a3a3679` and verified live.
+
+Codex work is identified separately in handoffs and is not presented as Kiro work.
 
 Submission target: **3 December 2026**. Deadline: **4 December 2026, 23:00 WAT**, as recorded in the brief.
 
